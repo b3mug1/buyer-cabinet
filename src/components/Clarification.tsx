@@ -10,7 +10,7 @@ export function Clarification() {
   };
 
   return (
-    <section className="card" aria-labelledby="question-title">
+    <section className="question" aria-labelledby="question-title">
       <h2 id="question-title">Вопрос менеджера по позиции 10</h2>
       <p>Уточните, допустима ли замена на аналог другого производителя и есть ли требования к классу жёсткости.</p>
       {sent ? (

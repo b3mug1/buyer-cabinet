@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Clarification } from './components/Clarification';
 import { Items } from './components/Items';
-import { StatusCard } from './components/StatusCard';
+import { InvoicePanel } from './components/InvoicePanel';
+import { StatusHeader } from './components/StatusCard';
 import data from './data/order.json';
 import { buildView, parseScenario, SCENARIOS } from './domain/scenarios';
 import type { Order, ScenarioId } from './domain/types';
@@ -20,43 +21,60 @@ export function App() {
 
   return (
     <>
-      <nav className="demo" aria-label="Демонстрация состояний">
-        <span>Демо-состояния:</span>
-        {SCENARIOS.map((s) => (
-          <button key={s.id} type="button" aria-pressed={s.id === scenario} onClick={() => select(s.id)}>
-            {s.label}
-          </button>
-        ))}
-      </nav>
+      <header className="masthead">
+        <p className="masthead__brand">Учебный поставщик</p>
+        <p>{payer.name}</p>
+      </header>
 
-      <main className="page">
-        <header className="page__head">
-          <p className="eyebrow">Кабинет покупателя</p>
-          <h1>Заявка №{order.number}</h1>
-          <p className="muted">{payer.name}</p>
-        </header>
+      <main className="sheet">
+        <h1>Заявка №{order.number}</h1>
 
-        <StatusCard order={order} view={view} />
-        {scenario === 'clarification' && <Clarification />}
+        <div className="sheet__main">
+          <StatusHeader view={view} />
+          {scenario === 'clarification' && <Clarification />}
+        </div>
+
+        <aside className="sheet__side">
+          <InvoicePanel order={order} view={view} />
+        </aside>
+
         <Items view={view} />
 
-        <section className="card" aria-labelledby="payer-title">
+        <section className="payer" aria-labelledby="payer-title">
           <h2 id="payer-title">Покупатель и плательщик</h2>
-          <dl className="requisites">
-            <dt>Организация</dt>
-            <dd>{payer.name}</dd>
-            <dt>ИНН</dt>
-            <dd>{payer.inn}</dd>
-            <dt>КПП</dt>
-            <dd>{payer.kpp}</dd>
-            <dt>Адрес</dt>
-            <dd>{payer.address}</dd>
-            <dt>Эл. почта</dt>
-            <dd>{payer.email}</dd>
+          <p className="payer__name">{payer.name}</p>
+          <dl>
+            <div>
+              <dt>ИНН</dt>
+              <dd>{payer.inn}</dd>
+            </div>
+            <div>
+              <dt>КПП</dt>
+              <dd>{payer.kpp}</dd>
+            </div>
+            <div>
+              <dt>Адрес</dt>
+              <dd>{payer.address}</dd>
+            </div>
+            <div>
+              <dt>Почта</dt>
+              <dd>{payer.email}</dd>
+            </div>
           </dl>
-          <p className="hint">{payer.note}</p>
+          <p className="fine">{payer.note}</p>
         </section>
       </main>
+
+      <nav className="demo" aria-label="Демонстрация состояний">
+        <span>Демо: состояние заявки</span>
+        <div>
+          {SCENARIOS.map((s) => (
+            <button key={s.id} type="button" aria-pressed={s.id === scenario} onClick={() => select(s.id)}>
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </nav>
     </>
   );
 }

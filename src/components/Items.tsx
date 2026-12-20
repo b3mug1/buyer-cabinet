@@ -5,47 +5,45 @@ import type { OrderView, ViewItem } from '../domain/types';
 function Row({ item }: { item: ViewItem }) {
   const matched = item.state === 'matched';
   return (
-    <li className={`item item--${item.state}`}>
-      <span className="item__num">{item.id}</span>
-      <div className="item__names">
-        <p>
-          <span className="label">В вашей заявке</span>
-          {item.clientName}
+    <li className={`row row--${item.state}`}>
+      <span className="row__num">{item.id}</span>
+      <div className="row__goods">
+        <p className="row__asked">
+          <span>Вы просили:</span> {item.clientName}
         </p>
-        <p className="item__offer">
-          <span className="label">{matched ? 'Предлагаем' : 'Предложение'}</span>
-          {matched ? (
-            <>
-              <strong>{item.supplierName}</strong>
-              <small>Артикул {item.supplierSku}</small>
-            </>
-          ) : (
-            <span className="tag">{item.state === 'clarification' ? 'Ждём вашего уточнения' : 'Ожидает подбора'}</span>
-          )}
-        </p>
+        {matched ? (
+          <>
+            <p className="row__offer">{item.supplierName}</p>
+            <p className="row__meta">
+              <span>арт. {item.supplierSku}</span>
+              <span>Отгрузка: {item.shippingEta}</span>
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="row__offer">
+              {item.state === 'clarification' ? 'Ждём вашего уточнения' : 'Ожидает подбора'}
+            </p>
+            <p className="row__meta">Цена и срок отгрузки пока неизвестны</p>
+          </>
+        )}
       </div>
-      <dl className="item__figures">
-        <div>
-          <dt>Количество</dt>
-          <dd>
-            {item.quantity} {item.unit}
-          </dd>
-        </div>
-        <div>
-          <dt>Цена за {item.unit}</dt>
-          <dd>{item.unitPriceKopecks === null ? 'Уточняется' : formatMoney(item.unitPriceKopecks)}</dd>
-        </div>
-        <div>
-          <dt>Сумма</dt>
-          <dd className="item__sum">
-            {item.lineTotalKopecks === null ? 'Не в итоге' : formatMoney(item.lineTotalKopecks)}
-          </dd>
-        </div>
-        <div className="item__eta">
-          <dt>Отгрузка</dt>
-          <dd>{item.shippingEta ?? 'Срок пока неизвестен'}</dd>
-        </div>
-      </dl>
+      <p className="row__qty">
+        <span className="sr">Количество: </span>
+        {item.quantity} {item.unit}
+      </p>
+      <p className="row__price">
+        {item.unitPriceKopecks !== null && (
+          <>
+            <span className="sr">Цена за {item.unit}: </span>
+            {formatMoney(item.unitPriceKopecks)}
+          </>
+        )}
+      </p>
+      <p className="row__sum">
+        <span className="sr">Сумма: </span>
+        {item.lineTotalKopecks === null ? 'не в итоге' : formatMoney(item.lineTotalKopecks)}
+      </p>
     </li>
   );
 }
@@ -57,10 +55,10 @@ export function Items({ view }: { view: OrderView }) {
   const rows = filtered ? view.items.filter((i) => i.state !== 'matched') : view.items;
 
   return (
-    <section className="card" aria-labelledby="items-title">
-      <div className="card__head">
+    <section className="goods" aria-labelledby="items-title">
+      <div className="goods__head">
         <h2 id="items-title">
-          Товары <span className="muted">· подобрано {view.pricedCount} из {view.items.length}</span>
+          Товары <span>подобрано {view.pricedCount} из {view.items.length}</span>
         </h2>
         {open > 0 && view.pricedCount > 0 && (
           <label className="check">
@@ -70,26 +68,31 @@ export function Items({ view }: { view: OrderView }) {
         )}
       </div>
 
-      <ul className="items">
+      <div className="columns" aria-hidden="true">
+        <span>№</span>
+        <span>Ваша позиция и наше предложение</span>
+        <span>Кол-во</span>
+        <span>Цена</span>
+        <span>Сумма</span>
+      </div>
+      <ul>
         {rows.map((item) => (
           <Row key={item.id} item={item} />
         ))}
       </ul>
 
       <div className="total">
-        <div>
-          <p>
-            <strong>Итого по оценённым позициям ({view.pricedCount} из {view.items.length})</strong>
-          </p>
-          {open > 0 && (
-            <p className="hint">
-              {view.invoiceAvailable
-                ? `Это сумма текущего счёта. Позиции без цены (${open}) в неё не входят, поэтому общая стоимость заявки увеличится, если мы их поставим.`
-                : `Итог ещё изменится: позиции без цены (${open}) в него не входят. Это не значит, что они бесплатны.`}
-            </p>
-          )}
-        </div>
+        <p className="total__label">
+          Итого по оценённым позициям ({view.pricedCount} из {view.items.length})
+        </p>
         <p className="total__value">{view.pricedCount === 0 ? '—' : formatMoney(view.totalKopecks)}</p>
+        {open > 0 && (
+          <p className="total__hint">
+            {view.invoiceAvailable
+              ? `Это сумма текущего счёта. Позиции без цены (${open}) в неё не входят, поэтому общая стоимость заявки увеличится, если мы их поставим.`
+              : `Итог ещё изменится: позиции без цены (${open}) в него не входят. Это не значит, что они бесплатны.`}
+          </p>
+        )}
       </div>
     </section>
   );
