@@ -26,6 +26,20 @@ export function App() {
         <p>{payer.name}</p>
       </header>
 
+      <nav className="demo" aria-label="Демонстрация состояний">
+        <p className="demo__label">Демо: выберите состояние заявки</p>
+        <ol>
+          {SCENARIOS.map((s, index) => (
+            <li key={s.id}>
+              <button type="button" aria-pressed={s.id === scenario} onClick={() => select(s.id)}>
+                <span aria-hidden="true">{index + 1}</span>
+                {s.label}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
       <main className="sheet">
         <h1>Заявка №{order.number}</h1>
 
@@ -64,17 +78,6 @@ export function App() {
           <p className="fine">{payer.note}</p>
         </section>
       </main>
-
-      <nav className="demo" aria-label="Демонстрация состояний">
-        <span>Демо: состояние заявки</span>
-        <div>
-          {SCENARIOS.map((s) => (
-            <button key={s.id} type="button" aria-pressed={s.id === scenario} onClick={() => select(s.id)}>
-              {s.label}
-            </button>
-          ))}
-        </div>
-      </nav>
     </>
   );
 }
