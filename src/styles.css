@@ -113,10 +113,11 @@ h1 { grid-column: 1 / -1; padding: 40px 0 28px; font-size: clamp(2.4rem, 7.4vw, 
 .demo__label { padding-top: 10px; font-size: 0.8125rem; color: var(--soft); }
 .demo ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .demo button { display: flex; align-items: baseline; gap: 8px; width: 100%; height: 100%; padding: 10px 8px 12px 0; border: 0; border-bottom: 4px solid transparent; background: none; text-align: left; font-size: 0.9375rem; line-height: 1.25; color: var(--soft); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
-.demo button span { font-size: 0.75rem; }
+.demo__num { font-size: 0.75rem; }
+.demo__icon, .demo__short { display: none; }
 .demo button:hover { color: var(--ink); border-bottom-color: var(--rule); }
 .demo button[aria-pressed='true'] { color: var(--ink); font-weight: 700; border-bottom-color: var(--pipe); }
-.demo button[aria-pressed='true'] span { color: var(--pipe); }
+.demo button[aria-pressed='true'] .demo__num { color: var(--pipe); }
 
 @media (max-width: 900px) {
   .sheet { grid-template-columns: minmax(0, 1fr); }
@@ -127,13 +128,16 @@ h1 { grid-column: 1 / -1; padding: 40px 0 28px; font-size: clamp(2.4rem, 7.4vw, 
 }
 
 @media (max-width: 620px) {
-  .demo { position: static; padding-block: 0 12px; }
-  .demo__label { padding-block: 10px 8px; }
-  .demo ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .demo button { align-items: center; min-height: 44px; padding: 8px 10px; border: 1px solid var(--rule); font-size: 0.875rem; color: var(--ink); }
-  .demo button:hover { border-color: var(--rule); }
-  .demo button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .demo button[aria-pressed='true'] span { color: #fff; }
+  /* Нижняя панель вкладок, как в мобильном приложении */
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .demo { position: fixed; inset: auto 0 0; padding: 0 2px env(safe-area-inset-bottom); background: var(--ink); border: 0; }
+  .demo__label, .demo__num, .demo__full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .demo button { position: relative; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 62px; padding: 9px 0; border: 0; color: #b9b5ad; font-size: 0.6875rem; letter-spacing: -0.01em; }
+  .demo__short { display: block; }
+  .demo__icon { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .demo button:hover { color: #fff; }
+  .demo button[aria-pressed='true'] { color: #fff; font-weight: 700; }
+  .demo button[aria-pressed='true'] .demo__icon { stroke: #f08a4b; stroke-width: 2.2; }
   .track { grid-template-columns: 1fr; gap: 0; }
   .track__step { grid-template-columns: 12px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; }
   .track__step::before { height: 40px; margin: 0 0 4px; }

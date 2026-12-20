@@ -8,7 +8,7 @@
 
 ## Состояния
 
-Переключаются вкладками в навигации сверху или ссылкой:
+Переключаются вкладками: на компьютере сверху, на телефоне в нижней панели, или ссылкой:
 
 | Ссылка | Этап обработки | Оплата | Нужно действие |
 |---|---|---|---|
@@ -72,7 +72,7 @@ src/
   domain/scenarios.ts    этапы, состояния, buildView() — вся бизнес-логика
   domain/money.ts        форматирование рублей
   domain/order.test.ts   тесты
-  components/            StatusCard, InvoicePanel, Items, Clarification
+  components/            DemoNav, StatusCard, InvoicePanel, Items, Clarification
   App.tsx                сборка страницы
 public/materials/        учебный PDF-счёт
 ```

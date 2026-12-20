@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Clarification } from './components/Clarification';
+import { DemoNav } from './components/DemoNav';
 import { Items } from './components/Items';
 import { InvoicePanel } from './components/InvoicePanel';
 import { StatusHeader } from './components/StatusCard';
 import data from './data/order.json';
-import { buildView, parseScenario, SCENARIOS } from './domain/scenarios';
+import { buildView, parseScenario } from './domain/scenarios';
 import type { Order, ScenarioId } from './domain/types';
 
 const order = data as Order;
@@ -26,19 +27,7 @@ export function App() {
         <p>{payer.name}</p>
       </header>
 
-      <nav className="demo" aria-label="Демонстрация состояний">
-        <p className="demo__label">Демо: выберите состояние заявки</p>
-        <ol>
-          {SCENARIOS.map((s, index) => (
-            <li key={s.id}>
-              <button type="button" aria-pressed={s.id === scenario} onClick={() => select(s.id)}>
-                <span aria-hidden="true">{index + 1}</span>
-                {s.label}
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <DemoNav current={scenario} onSelect={select} />
 
       <main className="sheet">
         <h1>Заявка №{order.number}</h1>
